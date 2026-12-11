@@ -29,17 +29,17 @@ jobs:
             exit 1
           fi
 
-          if ! grep -q "__GEMINI_API_KEY__" study.html; then
-            echo "ERROR: Placeholder __GEMINI_API_KEY__ not found in study.html."
+          if ! grep -q "__GEMINI_API_KEY__" math.html; then
+            echo "ERROR: Placeholder __GEMINI_API_KEY__ not found in math.html."
             exit 1
           fi
 
-          sed -i "s|__GEMINI_API_KEY__|${GEMINI_API_KEY}|g" study.html
+          sed -i "s|__GEMINI_API_KEY__|${GEMINI_API_KEY}|g" math.html
 
       - name: Verify injection
         run: |
-          if grep -q "__GEMINI_API_KEY__" study.html; then
-            echo "ERROR: __GEMINI_API_KEY__ was NOT replaced in study.html."
+          if grep -q "__GEMINI_API_KEY__" math.html; then
+            echo "ERROR: __GEMINI_API_KEY__ was NOT replaced in math.html."
             exit 1
           fi
           echo "Injection verified."
